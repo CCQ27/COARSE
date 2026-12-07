@@ -193,7 +193,7 @@ def source95_threshold(val_records: Sequence[dict]) -> float:
     negatives = np.sort([row["score"] for row in val_records if row["label"] == 0])[::-1]
     if not len(negatives) or not np.isfinite(negatives).all():
         raise ValueError("source95 threshold requires finite validation negative scores")
-    # Step above the 95th-percentile negative score so >= guarantees >=95% specificity.
+    # Maintain >=95% validation specificity.
     return float(np.nextafter(negatives[int(np.floor(0.05 * len(negatives)))], np.inf))
 
 
